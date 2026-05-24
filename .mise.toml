@@ -1,0 +1,23 @@
+[tools]
+node = "20"
+rust = "stable"
+"npm:@tauri-apps/cli" = "2.11.2"
+
+[settings]
+npm.package_manager = "npm"
+
+[tasks.npm-install]
+description = "Install frontend dependencies"
+run = "npm ci"
+
+[tasks.dev]
+description = "Run the Tauri development app"
+run = "npm run tauri dev"
+
+[tasks.build]
+description = "Build the Tauri app"
+run = "npm run tauri build"
+
+[tasks.check]
+description = "Check the Rust workspace"
+run = "cargo check --manifest-path src-tauri/Cargo.toml"
